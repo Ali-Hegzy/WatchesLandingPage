@@ -1,0 +1,390 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+a{
+    text-decoration: none;
+}
+ul{
+    list-style: none;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    font-family: sans-serif;
+}
+.space{
+    padding: 4.5rem 0;
+}
+.section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ */
+.main nav{
+    padding: 1.25rem 0;
+}
+.main nav ul{
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+
+    li a{
+        color: #0095ff;
+        font-size: 1.1rem;
+    }
+}
+.main .content{
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+    width: 78.5%;
+    height: 65%;
+    padding-top: 4.5rem;
+}
+.main .content .left{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 45%;
+
+    div:first-child{
+        font-weight: bold;
+        font-size: 3rem;
+    }
+
+    div:nth-child(2){
+        color: #565555; 
+        line-height: 2rem;
+    }
+
+    a{
+        background-color: red;
+        color: white;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.85rem;
+        width: fit-content;
+        border-radius: 5px;
+        position: relative;
+        overflow: hidden;
+        z-index: 5;
+    }
+    a::after{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0;
+        background-color: #565555;
+        transition-duration: 0.5s;
+        z-index: -1;
+    }
+    a:hover::after{
+        width: 100%;
+    }
+}
+.main .content .right{
+    width: 45%;
+    img{
+        width: 100%;
+    }
+}
+
+@media screen and (max-width:660px) {
+    .main .content{
+        flex-direction: column;
+        .right,.left{
+            width: 100%;
+        }
+        .left{
+            text-align: center;
+            align-items: center;
+        }
+    }
+}
+/* ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ */
+.products .content{
+    width: 81%;
+}
+.products .content > .title{
+    font-size: 2rem;
+    font-weight: bold;
+    padding-bottom: 0.5rem;
+}
+.products .content .cards{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+.products .content .cards .card{
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    gap: 1rem;
+
+    .image{
+        overflow: hidden;
+        display: flex;
+    }
+    .image img{
+        width: 100%;
+        transition-duration: 1s;
+    }
+    .image img:hover{
+        transform: scale(1.09);
+    }
+
+    .title{
+        font-size: 1.5rem;
+    }
+
+    .price{
+        color: red;
+    }
+}
+@media screen and (max-width:660px) {
+    .products .content{
+        
+        > .title{
+            text-align: center;
+        }
+
+        .cards{
+            flex-direction: column;
+        }
+    }
+}
+/* ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ */
+.New-Arrivals .content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 85%;
+    gap: 1rem;
+}
+.New-Arrivals .content .text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    width: 70%;
+}
+.New-Arrivals .content .text .title{
+    font-size: 2rem;
+    font-weight: bold;
+}
+.New-Arrivals .content .text .description{
+    color: #565555;
+    font-size: 1rem;
+}
+.New-Arrivals .content .watches{
+    display:flex;
+    justify-content: center;
+    gap: 3.5rem;
+}
+.New-Arrivals .content .watches .watch{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 25%;
+
+    .image img{
+        width: 100%;
+    }
+    .watchName{
+        width: 100%;
+        text-align: center;
+        padding: .5rem;
+        font-size: 1.5rem;
+        position: relative;
+        line-height: 2.5rem;
+    }
+    .watchName .add{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background-color: firebrick;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition-duration: 0.3s;
+    }
+    .watchName .add a{
+        color: transparent;       
+        font-weight: bold; 
+        transition-duration: 0.3s;
+    }
+    .watchName:hover .add{
+        height: 100%;
+    }
+    .watchName:hover .add a{
+        color: #fff;
+    }
+
+    .price{
+        margin-top: 1.25rem ;
+        font-weight: bold;
+        color: red;
+        background-color: #DDD;
+        font-size: 1.55rem;
+        padding: 0.1rem 1rem;
+        width: 100%;
+        text-align: center;
+        border-radius: 10px;
+    }
+}
+@media screen and (max-width:660px) {
+    .New-Arrivals .content .watches{
+        flex-direction: column;
+        align-items: center;
+    
+        .watch{
+            width: 100%;
+        }
+    }
+}
+/* ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ */
+/* In my opinion this section is better to do it with grid not flex BUT we will do it with flex */
+.photos{
+    display: flex;
+    width: 100%;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 3rem;
+    img{
+        width: 100%;
+        object-fit: contain;
+        transition-duration: 0.8s;
+    }
+    div{
+        overflow: hidden;
+        transition-duration: 0.8s;
+    }
+
+}
+
+.photos .left{
+    display: flex;
+    width: 50%;
+    position: relative;
+
+    img{
+        scale: 1.05;
+    }
+}
+.photos .left:after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition-duration: 0.8s;
+}
+.photos .left:hover{
+    img{
+        transform: scale(0.94);
+    }
+}
+.photos .left:hover::after{
+    background-color: rgba(0, 0, 0, 0.5);
+
+}
+.photos .right{
+    display: flex;
+    width: 50%;
+    align-items: center;
+    gap: 1rem;
+
+    .rmid{ 
+        display: flex;
+        width: 50%;
+        height: 100%;
+        position: relative;
+        img{
+            scale: 1.05;
+        }
+        
+    }
+    .rmid::after{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transition-duration: 0.8s;
+    }
+    .rmid:hover{
+        img{
+            transform: scale(0.94);
+        }
+    } 
+    .rmid:hover::after{
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .column{
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+        height: 100%;
+        justify-content: space-between;
+        gap: 1rem;
+        .c1,.c2{
+            position: relative;
+            img{
+                height: 100%;
+                scale: 1.05;
+            }
+        }
+        .c1::after,.c2::after{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition-duration: 0.8s;
+        }
+
+        .c1:hover,.c2:hover{
+            img{
+                transform: scale(0.9555);
+            }
+        }
+        .c1:hover::after,.c2:hover::after{
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+    }
+    
+}
+@media screen and (max-width:660px) {
+    .photos{
+        flex-direction: column;
+    }
+    .photos .left{
+        width: 100%;
+    }
+    .photos .right{
+        flex-direction: column;
+        width: 100%;
+        .rmid{
+            width: 100%;
+            img{
+                width: 100%;
+            }
+        }
+        .column{
+            width: 100%;
+        }
+    }
+}
